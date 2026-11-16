@@ -217,8 +217,3 @@ Boot fallback hooks shipped by the flashable:
   - ensure `module-info.json`, `state.json`, and `workdir/{system,vendor,product}` exist
   - target path: `/data/ams/modules/apm-system-apps/overlay/system/app/<name>/base.apk`
   - reboot required for Android to recognize the staged system app
-
-## Versioning Note
-
-The current hardcoded CLI version string lives in `src/apm/apm.cpp` and is `2.0.3b - Open Beta`.
-The current hardcoded CLI build date string is `April 18th, 2026. - 5:00 PM Eastern Time.`
