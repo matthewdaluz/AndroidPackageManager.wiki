@@ -10,7 +10,8 @@
 ### Package and repository operations
 
 - `apm update`
-- `apm add-repo <file.repo>`
+- `apm add-repo <file.repo|file.apprepo>`
+- `apm remove-repo <name|file.repo|file.apprepo>`
 - `apm install <pkg>`
 - `apm remove <pkg>`
 - `apm upgrade [pkgs...]`
@@ -28,6 +29,16 @@
 - `apm module-disable <name>`
 - `apm module-remove <name>`
 
+### App repository bundles
+
+- `apm app-install <id>`: stage all APKs in an app repository under `/system/app`
+- `apm app-install <id> --install-as-system`: prompt for system destination and privileged permissions
+- `apm app-info <id>`: inspect a cached app bundle
+- `apm app-remove <id>`: remove the staged bundle
+
+See [App repositories](App-Repositories.md) for the MicroG example, `.apprepo`
+format, permissions, update behavior, and reboot requirements.
+
 ### APK operations
 
 - `apm apk-install <apk>`
@@ -37,6 +48,7 @@
 ### Read-only daemon requests
 
 - `apm list`
+- `apm list-repos`
 - `apm info <pkg>`
 - `apm search <pattern>`
 
@@ -58,6 +70,8 @@ These go through `apmd`, but they do not require a security session.
 These commands require a valid session:
 
 - `update`
+- `add-repo`
+- `remove-repo`
 - `install`
 - `remove`
 - `upgrade`
@@ -67,6 +81,8 @@ These commands require a valid session:
 - `wipe-cache`
 - `module-*`
 - `apk-*`
+- `app-install`
+- `app-remove`
 - `log --clear`
 - `log --clear-all`
 
@@ -75,7 +91,9 @@ These do not:
 - `ping`
 - `forgot-password`
 - `list`
+- `list-repos`
 - `info`
+- `app-info`
 - `search`
 - `log` follow/export
 - `version`
